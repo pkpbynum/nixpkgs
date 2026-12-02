@@ -814,6 +814,9 @@ let
       # This does not have any effect if a program does not support it
       SECURITY_LANDLOCK = yes;
 
+      # XFRM (IPsec) security hooks for SELinux labeled IPsec
+      SECURITY_NETWORK_XFRM = yes;
+
       # IPE (Integrity Policy Enforcement) - LSM that can enforce file integrity based on
       # fs-verity measurements or dm-verity. Useful for verified boot and immutable /nix/store.
       SECURITY_IPE = whenAtLeast "6.12" yes;
@@ -1195,6 +1198,9 @@ let
         UNIX = yes; # Unix domain sockets.
 
         MD = yes; # Device mapper (RAID, LVM, etc.)
+        DM_VERITY_FEC = yes;
+        DM_VERITY_VERIFY_ROOTHASH_SIG = yes;
+        DM_VERITY_VERIFY_ROOTHASH_SIG_SECONDARY_KEYRING = yes;
 
         # enable support for device trees and overlays
         OF = option yes;
